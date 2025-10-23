@@ -286,19 +286,24 @@ func Subscribe(ctx context.Context, nc *nats.Conn, subject string, queue string,
 	}
 
 	go func() {
-		messages := map[string]messageMeta{}
+		messages := sync.Map{}
 		for msg := range natsMsgChan {
 			payload := msg.Data
 
 			messageID := msg.Header.Get("X-Message-ID")
-			meta, ok := messages[messageID]
+			metaAny, ok := messages.Load(messageID)
 			if !ok {
-				meta = messageMeta{
+				metaAny = messageMeta{
 					chunks:  make(map[uint32][]byte),
 					hash:    xxhash.New(),
 					headers: nats.Header{},
 				}
-				messages[messageID] = meta
+				messages.Store(messageID, metaAny)
+			}
+			meta, ok := metaAny.(messageMeta)
+			if !ok {
+				slog.Error("invalid message meta type")
+				continue
 			}
 
 			chunkIdxStr := msg.Header.Get("X-Chunk-Index")
@@ -360,7 +365,7 @@ func Subscribe(ctx context.Context, nc *nats.Conn, subject string, queue string,
 				}
 				reply := msg.Reply
 				go func() {
-					delete(messages, messageID)
+					messages.Delete(messageID)
 					resp := handler(CoreResponse{
 						StatusCode: statusCode,
 						Header:     meta.headers,

@@ -4,7 +4,8 @@
     "": {
       "name": "loro",
       "dependencies": {
-        "loro-crdt": "^1.7.1",
+        "loro-crdt": "^1.8.1",
+        "loro-mirror": "^1.0.2",
       },
       "devDependencies": {
         "@types/bun": "latest",
@@ -44,9 +45,13 @@
 
     "has-flag": ["has-flag@4.0.0", "", {}, "sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ=="],
 
+    "immer": ["immer@10.1.3", "", {}, "sha512-tmjF/k8QDKydUlm3mZU+tjM6zeq9/fFpPqH9SzWmBnVVKsPBg/V66qsMwb3/Bo90cgUN+ghdVBess+hPsxUyRw=="],
+
     "is-fullwidth-code-point": ["is-fullwidth-code-point@3.0.0", "", {}, "sha512-zymm5+u+sCsSWyD9qNaejV3DFvhCKclKdizYaJUuHA83RLjb7nSuGnddCHGv0hk+KY7BMAlsWeK4Ueg6EV6XQg=="],
 
-    "loro-crdt": ["loro-crdt@1.7.1", "", {}, "sha512-lcSzNVTvjJIK6zf8IPpFoaK71dnAx2yz/9S438zH/TZhlqCj//H5Hq80khHGDBIIs69Ijv2kggpPfy/p/HO2bg=="],
+    "loro-crdt": ["loro-crdt@1.8.1", "", {}, "sha512-+eAfDAKJl7JVwxUGOOVJlcB7XxSH6u11NB2IK7TbIrIUmu6gfOt3Q0HJaTfTkBYvr1mzB30WiQAlRdriyYsmZQ=="],
+
+    "loro-mirror": ["loro-mirror@1.0.2", "", { "dependencies": { "immer": "^10.0.3" }, "peerDependencies": { "loro-crdt": "^1.8.0" } }, "sha512-zHOyoI4iDp+g/EG+PEAn1GTdhT1Ab03ycGNCNPe2cNYb1ikGW4eWZj0I59W/82M8E4xTavyvhS9hNwxS64uBVQ=="],
 
     "require-directory": ["require-directory@2.1.1", "", {}, "sha512-fGxEI7+wsG9xrvdjsrlmL22OMTTiHRwAMroiEeMgq8gzoLC/PQr7RsRDSTLUg/bZAZtF+TVIkHc6/4RIKrui+Q=="],
 
