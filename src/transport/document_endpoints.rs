@@ -483,7 +483,7 @@ async fn process_fork(
     }
 
     let new_doc = doc.fork();
-    let snapshot = new_doc.export(loro::ExportMode::all_updates());
+    let snapshot = new_doc.export(loro::ExportMode::Snapshot);
 
     match snapshot {
         Ok(snapshot) => {
